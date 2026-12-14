@@ -155,6 +155,19 @@ genshin-update-announcement-scrapper/
 
 Generated `.txt` files are created at runtime and are not part of the source code.
 
+## Special Thanks
+
+Special thanks to:
+
+- **[Game8](https://game8.co/)** — For providing Genshin Impact update articles and reference information used as the primary source for this scraper.
+- **[HoYoverse](https://www.hoyoverse.com/)** — For developing and maintaining Genshin Impact, and for the official game announcements and update information.
+
+And thanks to the Genshin Impact community for keeping the game and its information accessible to everyone.
+
+---
+
+*This project is an unofficial, community-made tool and is not affiliated with, endorsed by, or associated with Game8 or HoYoverse.*
+
 ## License
 
 No license file is currently included in this repository. Unless a license is added, the source code remains subject to the default copyright rules; please contact the repository owner before redistributing or reusing it.
