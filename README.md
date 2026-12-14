@@ -37,6 +37,18 @@ Install the required packages with pip:
 python -m pip install requests beautifulsoup4
 ```
 
+## Windows launcher
+
+On Windows, you can use **`run.bat`** to launch the script through a simple menu:
+
+1. **Run script** — checks that Python 3.10+ and all required packages are available, then starts the scraper.
+2. **Install requirements** — installs the packages listed in `requirements.txt` using pip.
+3. **Exit** — closes the launcher.
+
+If a required package is missing, the launcher will not start the scraper. It will explain that the requirements must be installed first and return to the menu. Choose **Install requirements** and then select **Run script** again. Installation is not performed automatically.
+
+The launcher expects `run.bat`, `requirements.txt`, and `genshin_game8_scraper.py` to be in the same directory. Python 3.10+ must already be installed and available through the Windows Python launcher (`py`) or `python` command.
+
 ## Usage
 
 Run the script from a terminal:
@@ -136,6 +148,8 @@ When a URL is supplied as a command-line argument, the script exits instead of r
 ```text
 genshin-update-announcement-scrapper/
 ├── genshin_game8_scraper.py
+├── requirements.txt
+├── run.bat
 └── README.md
 ```
 
