@@ -1,0 +1,1 @@
+# genshin-update-announcement-scrapper
