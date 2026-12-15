@@ -1,253 +1,5 @@
 {
   "weapons": {
-    "amos' bow": {
-      "type": "Bow",
-      "rarity": 5,
-      "game8_url": "https://game8.co/games/Genshin-Impact/archives/301955",
-      "signature": "",
-      "skill_summary": "• Increases the equipping character's Normal and Charged ATK DMG.",
-      "signature_checked": true
-    },
-    "aqua simulacra": {
-      "type": "Bow",
-      "rarity": 5,
-      "game8_url": "https://game8.co/games/Genshin-Impact/archives/377477",
-      "signature": "",
-      "skill_summary": "• Increases the equipping character's Max HP. • Increases the equipping character's DMG when opponents are nearby, whether the character is on the field or not.",
-      "signature_checked": true
-    },
-    "astral vulture's crimson plumage": {
-      "type": "Bow",
-      "rarity": 5,
-      "game8_url": "https://game8.co/games/Genshin-Impact/archives/484205",
-      "signature": "Chasca",
-      "skill_summary": "• Increases ATK after triggering a Swirl or Stellar-Swirl . • Increases Charge Attack and Elemental Burst DMG when one or more characters in the party have a different Elemental Type.",
-      "signature_checked": true
-    },
-    "elegy for the end": {
-      "type": "Bow",
-      "rarity": 5,
-      "game8_url": "https://game8.co/games/Genshin-Impact/archives/322046",
-      "signature": "",
-      "skill_summary": "• Increases the team's Elemental Mastery and ATK after getting 4 stacks of its passive. • The passive stack can be gained after the equipping character damages an enemy with any instances of Elemental Skill or Burst, even off-field.",
-      "signature_checked": true
-    },
-    "golden frostbound oath": {
-      "type": "Bow",
-      "rarity": 5,
-      "game8_url": "https://game8.co/games/Genshin-Impact/archives/590317",
-      "signature": "Linnea",
-      "skill_summary": "• Increases the equipping character's DEF • Increases the entire team's Geo and Lunar-Crystallize DMG",
-      "signature_checked": true
-    },
-    "hunter's path": {
-      "type": "Bow",
-      "rarity": 5,
-      "game8_url": "https://game8.co/games/Genshin-Impact/archives/385300",
-      "signature": "Tighnari",
-      "skill_summary": "• Increases the equipping character's Elemental DMG Bonus. • Increases the equipping character's Charged Attack DMG based on their Elemental Mastery after hitting an opponent.",
-      "signature_checked": true
-    },
-    "polar star": {
-      "type": "Bow",
-      "rarity": 5,
-      "game8_url": "https://game8.co/games/Genshin-Impact/archives/345326",
-      "signature": "Tartaglia",
-      "skill_summary": "• Increases Elemental Skill and Burst DMG. • After the equipping character deals any form of ATK to opponents, they will receive 1 stack of Ashen Nightstar, which increases their ATK. Max 4 stacks.",
-      "signature_checked": true
-    },
-    "silvershower heartstrings": {
-      "type": "Bow",
-      "rarity": 5,
-      "game8_url": "https://game8.co/games/Genshin-Impact/archives/456137",
-      "signature": "Sigewinne",
-      "skill_summary": "• Increases equipping character's HP. Max 3 Stacks. • Gain 1 stack by using an elemental skill , healing , or increasing the Bond of Life value . • Increases equipping character's Elemental Burst CRIT Rate when 3 stacks are active.",
-      "signature_checked": true
-    },
-    "skyward harp": {
-      "type": "Bow",
-      "rarity": 5,
-      "game8_url": "https://game8.co/games/Genshin-Impact/archives/304615",
-      "signature": "",
-      "skill_summary": "• Increases Crit DMG. • Chance to deal Physical DMG in a small AoE.",
-      "signature_checked": true
-    },
-    "the daybreak chronicles": {
-      "type": "Bow",
-      "rarity": 5,
-      "game8_url": "https://game8.co/games/Genshin-Impact/archives/567341",
-      "signature": "",
-      "skill_summary": "• Increased off-field Normal Attack, Elemental Skill, and Elemental Burst DMG. • When an Elemental Burst hits an enemy, the element type that damaged the enemy receives increased DMG. • Party that has a Hexerei: Secret Rite buff active will get faster stacks of DMG Bonus until max.",
-      "signature_checked": true
-    },
-    "the first great magic": {
-      "type": "Bow",
-      "rarity": 5,
-      "game8_url": "https://game8.co/games/Genshin-Impact/archives/420283",
-      "signature": "Lyney",
-      "skill_summary": "• Increases Charged Attacks DMG. • Increases the equipping character's ATK for every party member with the same Elemental Type. • Increases the equipping character's Movement SPD for every party member with a different Elemental Type.",
-      "signature_checked": true
-    },
-    "thundering pulse": {
-      "type": "Bow",
-      "rarity": 5,
-      "game8_url": "https://game8.co/games/Genshin-Impact/archives/337151",
-      "signature": "",
-      "skill_summary": "• Increases overall ATK . • Increases the equipping character's Normal Attack DMG after doing either of these three conditions: • Using a Normal Attack with Elemental DMG. • After using an Elemental Skill. • When the character has less than 100% Energy.",
-      "signature_checked": true
-    },
-    "a thousand floating dreams": {
-      "type": "Catalyst",
-      "rarity": 5,
-      "game8_url": "https://game8.co/games/Genshin-Impact/archives/394332",
-      "signature": "Nahida",
-      "skill_summary": "• Provide an Elemental Mastery bonus to the wielder for any party members who share the same elemental type as the wielder. • Increase the equipping character's Elemental DMG for each party member who wields a different elemental type .",
-      "signature_checked": true
-    },
-    "angelos' heptades": {
-      "type": "Catalyst",
-      "rarity": 5,
-      "game8_url": "https://game8.co/games/Genshin-Impact/archives/598987",
-      "signature": "Nicole",
-      "skill_summary": "• Increases ATK of the wearer. • Increases the party's ATK when a shield is created for every 1,000 ATK of the wearer and restores energy. • Hexerei off-fielders get 50% of the ATK buff.",
-      "signature_checked": true
-    },
-    "cashflow supervision": {
-      "type": "Catalyst",
-      "rarity": 5,
-      "game8_url": "https://game8.co/games/Genshin-Impact/archives/408469",
-      "signature": "",
-      "skill_summary": "• Increases equipping character's ATK. • Increases equipping character's Normal and Charged ATK when current HP increases or decreases.",
-      "signature_checked": true
-    },
-    "crane's echoing call": {
-      "type": "Catalyst",
-      "rarity": 5,
-      "game8_url": "https://game8.co/games/Genshin-Impact/archives/440058",
-      "signature": "",
-      "skill_summary": "• Increases all party members' Plungin Attack after the equipping character uses a Plunging Attack on an opponent. • Restore the equipping character's Energy after the other party member uses Plunging Attacks against an opponent.",
-      "signature_checked": true
-    },
-    "everlasting moonglow": {
-      "type": "Catalyst",
-      "rarity": 5,
-      "game8_url": "https://game8.co/games/Genshin-Impact/archives/336730",
-      "signature": "Kokomi",
-      "skill_summary": "• Increases Healing Bonus. • Increases the Normal ATK DMG based on the equipping character's Max HP. • After using Elemental Burst, Normal Attacks restore energy after hitting opponents.",
-      "signature_checked": true
-    },
-    "jadefall's splendor": {
-      "type": "Catalyst",
-      "rarity": 5,
-      "game8_url": "https://game8.co/games/Genshin-Impact/archives/409302",
-      "signature": "Baizhu",
-      "skill_summary": "• Provide Energy and Elemental DMG Bonus after the equipping character uses an Elemental Burst or Creates a Shield.",
-      "signature_checked": true
-    },
-    "kagura's verity": {
-      "type": "Catalyst",
-      "rarity": 5,
-      "game8_url": "https://game8.co/games/Genshin-Impact/archives/356453",
-      "signature": "",
-      "skill_summary": "• Increases the equipping character's Elemental Skill DMG after using Elemental Skill.",
-      "signature_checked": true
-    },
-    "lost prayer to the sacred winds": {
-      "type": "Catalyst",
-      "rarity": 5,
-      "game8_url": "https://game8.co/games/Genshin-Impact/archives/304619",
-      "signature": "",
-      "skill_summary": "• Increases Movement Spd. • Provide Elemental DMG bonus in combat.",
-      "signature_checked": true
-    },
-    "memory of dust": {
-      "type": "Catalyst",
-      "rarity": 5,
-      "game8_url": "https://game8.co/games/Genshin-Impact/archives/306213",
-      "signature": "",
-      "skill_summary": "• Increases Shield Strength • Increases equipping character's ATK after hitting an opponent. Max 5 stacks.",
-      "signature_checked": true
-    },
-    "nightweaver's looking glass": {
-      "type": "Catalyst",
-      "rarity": 5,
-      "game8_url": "https://game8.co/games/Genshin-Impact/archives/546786",
-      "signature": "",
-      "skill_summary": "• Gain +60 Elemental Mastery after Elemental Skill hits enemies (4.5s), and when allies trigger Lunar-Bloom (10s). • When both are active, teamwide Bloom DMG +120%, Hyperbloom/Burgeon DMG +80%, and Lunar-Bloom DMG +40%.",
-      "signature_checked": true
-    },
-    "nocturne's curtain call": {
-      "type": "Catalyst",
-      "rarity": 5,
-      "game8_url": "https://game8.co/games/Genshin-Impact/archives/572615",
-      "signature": "",
-      "skill_summary": "",
-      "signature_checked": true
-    },
-    "reliquary of truth": {
-      "type": "Catalyst",
-      "rarity": 5,
-      "game8_url": "https://game8.co/games/Genshin-Impact/archives/557054",
-      "signature": "",
-      "skill_summary": "• Passive CRIT Rate increase. • Elemental Mastery increased upon using Elemental Skill. • Increases CRIT DMG by 24% when Lunar-Bloom is activated, up to 50% if both Elemental Skill and Lunar-Bloom are activated.",
-      "signature_checked": true
-    },
-    "skyward atlas": {
-      "type": "Catalyst",
-      "rarity": 5,
-      "game8_url": "https://game8.co/games/Genshin-Impact/archives/304620",
-      "signature": "",
-      "skill_summary": "• Provide Elemental DMG Bonus. • Normal attacks have a chance to deal extra ATK DMG.",
-      "signature_checked": true
-    },
-    "starcaller's watch": {
-      "type": "Catalyst",
-      "rarity": 5,
-      "game8_url": "https://game8.co/games/Genshin-Impact/archives/491934",
-      "signature": "Citlali",
-      "skill_summary": "• Increases Elemental Mastery • After the equipping character creates a shield, provide a DMG bonus to active party members.",
-      "signature_checked": true
-    },
-    "sunny morning sleep-in": {
-      "type": "Catalyst",
-      "rarity": 5,
-      "game8_url": "https://game8.co/games/Genshin-Impact/archives/409223",
-      "signature": "Mizuki",
-      "skill_summary": "• Increases Elemental Mastery after triggering the Swirl or Stellar-Swirl reaction, hitting an enemy with an Elemental Skill, or hitting an enemy with Elemental Burst. • Triggering each effects are independent and add up to a total of 248 Elemental Mastery at R1 (which adds up with the base to a total of 513 at Level 90), if all conditions are successfully met.",
-      "signature_checked": true
-    },
-    "surf's up": {
-      "type": "Catalyst",
-      "rarity": 5,
-      "game8_url": "https://game8.co/games/Genshin-Impact/archives/468286",
-      "signature": "Mualani",
-      "skill_summary": "• Increases Max HP . • Increases equipping character's Normal Attack DMG after using an Elemental Skill or triggering Vaporize reaction.",
-      "signature_checked": true
-    },
-    "tome of the eternal flow": {
-      "type": "Catalyst",
-      "rarity": 5,
-      "game8_url": "https://game8.co/games/Genshin-Impact/archives/426289",
-      "signature": "",
-      "skill_summary": "• Increases HP. • Boost the equipping character's Charge Attack DMG as their HP increases or decreases.",
-      "signature_checked": true
-    },
-    "tulaytullah's remembrance": {
-      "type": "Catalyst",
-      "rarity": 5,
-      "game8_url": "https://game8.co/games/Genshin-Impact/archives/397860",
-      "signature": "",
-      "skill_summary": "• Increases Normal Attack SPD. • Increase the Normal Attack DMG after the character uses an Elemental Skill. • The boost DMG will further increase after hitting an opponent with a Normal Attack.",
-      "signature_checked": true
-    },
-    "vivid notions": {
-      "type": "Catalyst",
-      "rarity": 5,
-      "game8_url": "https://game8.co/games/Genshin-Impact/archives/504846",
-      "signature": "Varesa",
-      "skill_summary": "• Plunging Attack CRIT DMG is buffed after using a Plunging Attack and Elemental Skills or Bursts",
-      "signature_checked": true
-    },
     "a teaspoon of transcendence": {
       "type": "Claymore",
       "rarity": 5,
@@ -264,180 +16,12 @@
       "skill_summary": "• Increases CRIT DMG damage and ATK after using skill or burst. • Extends effect time after dealing elemental attacks. • Increases effect bonus when user is under Nightsoul's Blessing.",
       "signature_checked": true
     },
-    "beacon of the reed sea": {
-      "type": "Claymore",
+    "a thousand floating dreams": {
+      "type": "Catalyst",
       "rarity": 5,
-      "game8_url": "https://game8.co/games/Genshin-Impact/archives/405238",
-      "signature": "",
-      "skill_summary": "• Increases the equipping character's ATK after hitting an opponent with Elemental Skill or taking DMG. • Increases the equipping character's Max HP if they are not protected by a shield.",
-      "signature_checked": true
-    },
-    "fang of the mountain king": {
-      "type": "Claymore",
-      "rarity": 5,
-      "game8_url": "https://game8.co/games/Genshin-Impact/archives/468281",
-      "signature": "Kinich",
-      "skill_summary": "• Increases Elemental Skill and Burst DMG when party triggers a Burning or Burgeon reaction.",
-      "signature_checked": true
-    },
-    "gest of the mighty wolf": {
-      "type": "Claymore",
-      "rarity": 5,
-      "game8_url": "https://game8.co/games/Genshin-Impact/archives/580687",
-      "signature": "Eula",
-      "skill_summary": "• Increases ATK SPD. • Increases DMG when either a Normal Attack, Elemental Skill, or Charged Attack hits an opponent. • Increases CRIT DMG when the character is a Hexerei .",
-      "signature_checked": true
-    },
-    "redhorn stonethresher": {
-      "type": "Claymore",
-      "rarity": 5,
-      "game8_url": "https://game8.co/games/Genshin-Impact/archives/349600",
-      "signature": "",
-      "skill_summary": "• Increases overall DEF. • Normal and Charged Attack DMG of the equipping character is increased based on DEF.",
-      "signature_checked": true
-    },
-    "skyward pride": {
-      "type": "Claymore",
-      "rarity": 5,
-      "game8_url": "https://game8.co/games/Genshin-Impact/archives/304632",
-      "signature": "",
-      "skill_summary": "• Increases overall DMG of any of the wielder's attacks. • Gives extra DMG after casting an Elemental Skill or Burst, or a Normal or Charged Attack.",
-      "signature_checked": true
-    },
-    "song of broken pines": {
-      "type": "Claymore",
-      "rarity": 5,
-      "game8_url": "https://game8.co/games/Genshin-Impact/archives/328777",
-      "signature": "",
-      "skill_summary": "• Increases overall ATK . • Increases the equipping character's Normal ATK SPD after hitting an opponent with a Normal or Charged Attack.",
-      "signature_checked": true
-    },
-    "the unforged": {
-      "type": "Claymore",
-      "rarity": 5,
-      "game8_url": "https://game8.co/games/Genshin-Impact/archives/306214",
-      "signature": "",
-      "skill_summary": "• Increases Shield Strength. • Increases equipping character's ATK after hitting an opponent. Max 5 stacks.",
-      "signature_checked": true
-    },
-    "verdict": {
-      "type": "Claymore",
-      "rarity": 5,
-      "game8_url": "https://game8.co/games/Genshin-Impact/archives/436072",
-      "signature": "",
-      "skill_summary": "• Increases the equipping character's ATK. • When one of the party members picks up a Crystallize shard, the equipping character gains an Elemental Skill DMG bonus.",
-      "signature_checked": true
-    },
-    "wolf's gravestone": {
-      "type": "Claymore",
-      "rarity": 5,
-      "game8_url": "https://game8.co/games/Genshin-Impact/archives/304631",
-      "signature": "",
-      "skill_summary": "• Increases overall ATK. • When the wielder hits an enemy whose HP is less than 30%, all party members' ATK increases.",
-      "signature_checked": true
-    },
-    "bloodsoaked ruins": {
-      "type": "Polearm",
-      "rarity": 5,
-      "game8_url": "https://game8.co/games/Genshin-Impact/archives/546785",
-      "signature": "",
-      "skill_summary": "• Increases Lunar-Charged DMG dealt to opponents for 3.5s after using Elemental Burst. • CRIT DMG is increased after triggering Lunar-Charged. • Regains Elemental Energy after triggering Lunar-Charged.",
-      "signature_checked": true
-    },
-    "calamity queller": {
-      "type": "Polearm",
-      "rarity": 5,
-      "game8_url": "https://game8.co/games/Genshin-Impact/archives/353110",
-      "signature": "Shenhe",
-      "skill_summary": "• Increases Elemental Skill DMG. • Increases the equipping character's ATK after using an Elemental Skill.",
-      "signature_checked": true
-    },
-    "crimson moon's semblance": {
-      "type": "Polearm",
-      "rarity": 5,
-      "game8_url": "https://game8.co/games/Genshin-Impact/archives/451025",
-      "signature": "Arlecchino",
-      "skill_summary": "• Grants Bond of Life after equipping character hits the opponent with a Charged Attack. • Provide DMG bonus when the equipping character has a Bond of Life.",
-      "signature_checked": true
-    },
-    "disaster and remorse": {
-      "type": "Polearm",
-      "rarity": 5,
-      "game8_url": "https://game8.co/games/Genshin-Impact/archives/598991",
-      "signature": "",
-      "skill_summary": "• Increases ATK and DMG of the wearer for a duration that extends the more they use their Normal Attack, Charged Attack, Elemental Skill and Elemental Burst. • Hexerei increases the DMG buffs even further.",
-      "signature_checked": true
-    },
-    "engulfing lightning": {
-      "type": "Polearm",
-      "rarity": 5,
-      "game8_url": "https://game8.co/games/Genshin-Impact/archives/336755",
-      "signature": "Raiden Shogun",
-      "skill_summary": "• Increases overall ATK based on the equipping character's Energy Recharge. • For every point of Energy Recharge past 100%, the ATK of the equipping character will further increase. • After using an Elemental Burst, the character's Energy Recharge will increase even more.",
-      "signature_checked": true
-    },
-    "fractured halo": {
-      "type": "Polearm",
-      "rarity": 5,
-      "game8_url": "https://game8.co/games/Genshin-Impact/archives/538082",
-      "signature": "Ineffa",
-      "skill_summary": "• Increases equipping character's ATK. • Gain buff when the equipping character produces a shield. • Buff increases Lunar-Charged DMG of the whole party.",
-      "signature_checked": true
-    },
-    "lumidouce elegy": {
-      "type": "Polearm",
-      "rarity": 5,
-      "game8_url": "https://game8.co/games/Genshin-Impact/archives/460346",
-      "signature": "Emilie",
-      "skill_summary": "• Increases ATK. • Increases the equipping character's DMG after triggering the Burning reaction or dealing Dendro DMG to Burning enemies.",
-      "signature_checked": true
-    },
-    "primordial jade winged-spear": {
-      "type": "Polearm",
-      "rarity": 5,
-      "game8_url": "https://game8.co/games/Genshin-Impact/archives/304637",
-      "signature": "",
-      "skill_summary": "• Increases equipping character's ATK after hitting an opponent. Max 7 stacks. • Increases DMG dealt after gaining 7 stacks.",
-      "signature_checked": true
-    },
-    "skyward spine": {
-      "type": "Polearm",
-      "rarity": 5,
-      "game8_url": "https://game8.co/games/Genshin-Impact/archives/304629",
-      "signature": "",
-      "skill_summary": "• Increases the wielder's CRIT Rate and Normal Attack SPD . • Normal and Charged Attacks have a chance of dealing extra ATK DMG .",
-      "signature_checked": true
-    },
-    "staff of homa": {
-      "type": "Polearm",
-      "rarity": 5,
-      "game8_url": "https://game8.co/games/Genshin-Impact/archives/317257",
-      "signature": "",
-      "skill_summary": "• Increases Max HP. • Gives ATK bonus based on equipping character's Max HP. • The ATK bonus increases even more when the wielder's HP is less than 50%.",
-      "signature_checked": true
-    },
-    "staff of the scarlet sands": {
-      "type": "Polearm",
-      "rarity": 5,
-      "game8_url": "https://game8.co/games/Genshin-Impact/archives/342759",
-      "signature": "",
-      "skill_summary": "• Increases the equipping character's ATK based on their Elemental Mastery when an Elemental Skill hits an opponent.",
-      "signature_checked": true
-    },
-    "symphonist of scents": {
-      "type": "Polearm",
-      "rarity": 5,
-      "game8_url": "https://game8.co/games/Genshin-Impact/archives/516101",
-      "signature": "Escoffier",
-      "skill_summary": "• Increases equipping character's ATK. • Gain additional ATK bonus when the equipping character is off-field. • Give the equipping character and the character(s) they have healed an additional ATK bonus after performing a healing.",
-      "signature_checked": true
-    },
-    "vortex vanquisher": {
-      "type": "Polearm",
-      "rarity": 5,
-      "game8_url": "https://game8.co/games/Genshin-Impact/archives/306211",
-      "signature": "Zhongli",
-      "skill_summary": "• Increases Shield Strength. • Increases the equipping character's ATK after hitting an opponent. • ATK Bonus will further increase if the charater is protected by shield.",
+      "game8_url": "https://game8.co/games/Genshin-Impact/archives/394332",
+      "signature": "Nahida",
+      "skill_summary": "• Provide an Elemental Mastery bonus to the wielder for any party members who share the same elemental type as the wielder. • Increase the equipping character's Elemental DMG for each party member who wields a different elemental type .",
       "signature_checked": true
     },
     "absolution": {
@@ -448,12 +32,44 @@
       "skill_summary": "• Increases the equipping character's CRIT DMG. • Boost the character's damage dealt each time the value of Bond of Life increases. Max 3 stacks .",
       "signature_checked": true
     },
+    "amos' bow": {
+      "type": "Bow",
+      "rarity": 5,
+      "game8_url": "https://game8.co/games/Genshin-Impact/archives/301955",
+      "signature": "",
+      "skill_summary": "• Increases the equipping character's Normal and Charged ATK DMG.",
+      "signature_checked": true
+    },
+    "angelos' heptades": {
+      "type": "Catalyst",
+      "rarity": 5,
+      "game8_url": "https://game8.co/games/Genshin-Impact/archives/598987",
+      "signature": "Nicole",
+      "skill_summary": "• Increases ATK of the wearer. • Increases the party's ATK when a shield is created for every 1,000 ATK of the wearer and restores energy. • Hexerei off-fielders get 50% of the ATK buff.",
+      "signature_checked": true
+    },
+    "aqua simulacra": {
+      "type": "Bow",
+      "rarity": 5,
+      "game8_url": "https://game8.co/games/Genshin-Impact/archives/377477",
+      "signature": "",
+      "skill_summary": "• Increases the equipping character's Max HP. • Increases the equipping character's DMG when opponents are nearby, whether the character is on the field or not.",
+      "signature_checked": true
+    },
     "aquila favonia": {
       "type": "Sword",
       "rarity": 5,
       "game8_url": "https://game8.co/games/Genshin-Impact/archives/301917",
       "signature": "",
       "skill_summary": "• Increases overall ATK. • When hit by enemies, the wielder regenerates HP based on its ATK and deals AoE DMG to surrounding enemies.",
+      "signature_checked": true
+    },
+    "astral vulture's crimson plumage": {
+      "type": "Bow",
+      "rarity": 5,
+      "game8_url": "https://game8.co/games/Genshin-Impact/archives/484205",
+      "signature": "Chasca",
+      "skill_summary": "• Increases ATK after triggering a Swirl or Stellar-Swirl . • Increases Charge Attack and Elemental Burst DMG when one or more characters in the party have a different Elemental Type.",
       "signature_checked": true
     },
     "athame artis": {
@@ -472,12 +88,108 @@
       "skill_summary": "• Increases the equipping character's ATK after using an Elemental Skill. • Provide additional ATK and Crit DMG when the equipping character has 0 energy .",
       "signature_checked": true
     },
+    "beacon of the reed sea": {
+      "type": "Claymore",
+      "rarity": 5,
+      "game8_url": "https://game8.co/games/Genshin-Impact/archives/405238",
+      "signature": "",
+      "skill_summary": "• Increases the equipping character's ATK after hitting an opponent with Elemental Skill or taking DMG. • Increases the equipping character's Max HP if they are not protected by a shield.",
+      "signature_checked": true
+    },
+    "bloodsoaked ruins": {
+      "type": "Polearm",
+      "rarity": 5,
+      "game8_url": "https://game8.co/games/Genshin-Impact/archives/546785",
+      "signature": "",
+      "skill_summary": "• Increases Lunar-Charged DMG dealt to opponents for 3.5s after using Elemental Burst. • CRIT DMG is increased after triggering Lunar-Charged. • Regains Elemental Energy after triggering Lunar-Charged.",
+      "signature_checked": true
+    },
+    "calamity queller": {
+      "type": "Polearm",
+      "rarity": 5,
+      "game8_url": "https://game8.co/games/Genshin-Impact/archives/353110",
+      "signature": "Shenhe",
+      "skill_summary": "• Increases Elemental Skill DMG. • Increases the equipping character's ATK after using an Elemental Skill.",
+      "signature_checked": true
+    },
+    "cashflow supervision": {
+      "type": "Catalyst",
+      "rarity": 5,
+      "game8_url": "https://game8.co/games/Genshin-Impact/archives/408469",
+      "signature": "",
+      "skill_summary": "• Increases equipping character's ATK. • Increases equipping character's Normal and Charged ATK when current HP increases or decreases.",
+      "signature_checked": true
+    },
+    "crane's echoing call": {
+      "type": "Catalyst",
+      "rarity": 5,
+      "game8_url": "https://game8.co/games/Genshin-Impact/archives/440058",
+      "signature": "",
+      "skill_summary": "• Increases all party members' Plungin Attack after the equipping character uses a Plunging Attack on an opponent. • Restore the equipping character's Energy after the other party member uses Plunging Attacks against an opponent.",
+      "signature_checked": true
+    },
+    "crimson moon's semblance": {
+      "type": "Polearm",
+      "rarity": 5,
+      "game8_url": "https://game8.co/games/Genshin-Impact/archives/451025",
+      "signature": "Arlecchino",
+      "skill_summary": "• Grants Bond of Life after equipping character hits the opponent with a Charged Attack. • Provide DMG bonus when the equipping character has a Bond of Life.",
+      "signature_checked": true
+    },
+    "disaster and remorse": {
+      "type": "Polearm",
+      "rarity": 5,
+      "game8_url": "https://game8.co/games/Genshin-Impact/archives/598991",
+      "signature": "",
+      "skill_summary": "• Increases ATK and DMG of the wearer for a duration that extends the more they use their Normal Attack, Charged Attack, Elemental Skill and Elemental Burst. • Hexerei increases the DMG buffs even further.",
+      "signature_checked": true
+    },
+    "elegy for the end": {
+      "type": "Bow",
+      "rarity": 5,
+      "game8_url": "https://game8.co/games/Genshin-Impact/archives/322046",
+      "signature": "",
+      "skill_summary": "• Increases the team's Elemental Mastery and ATK after getting 4 stacks of its passive. • The passive stack can be gained after the equipping character damages an enemy with any instances of Elemental Skill or Burst, even off-field.",
+      "signature_checked": true
+    },
+    "engulfing lightning": {
+      "type": "Polearm",
+      "rarity": 5,
+      "game8_url": "https://game8.co/games/Genshin-Impact/archives/336755",
+      "signature": "Raiden Shogun",
+      "skill_summary": "• Increases overall ATK based on the equipping character's Energy Recharge. • For every point of Energy Recharge past 100%, the ATK of the equipping character will further increase. • After using an Elemental Burst, the character's Energy Recharge will increase even more.",
+      "signature_checked": true
+    },
+    "everlasting moonglow": {
+      "type": "Catalyst",
+      "rarity": 5,
+      "game8_url": "https://game8.co/games/Genshin-Impact/archives/336730",
+      "signature": "Kokomi",
+      "skill_summary": "• Increases Healing Bonus. • Increases the Normal ATK DMG based on the equipping character's Max HP. • After using Elemental Burst, Normal Attacks restore energy after hitting opponents.",
+      "signature_checked": true
+    },
     "exaiphanes blade": {
       "type": "Sword",
       "rarity": 5,
       "game8_url": "https://game8.co/games/Genshin-Impact/archives/615195",
       "signature": "Traveler",
       "skill_summary": "• At R1, increases ATK by 16% after hitting an opponent and regenerates 3 Elemental Energy. • At R2 and onwards, increases CRIT DMG for every Element unlocked, up to a maximum of 42%. ATK Bonus is also increased with refinements. • At R3, all aforementioned effects are applied and Elemental Energy restored is increased to 5.",
+      "signature_checked": true
+    },
+    "fang of the mountain king": {
+      "type": "Claymore",
+      "rarity": 5,
+      "game8_url": "https://game8.co/games/Genshin-Impact/archives/468281",
+      "signature": "Kinich",
+      "skill_summary": "• Increases Elemental Skill and Burst DMG when party triggers a Burning or Burgeon reaction.",
+      "signature_checked": true
+    },
+    "fractured halo": {
+      "type": "Polearm",
+      "rarity": 5,
+      "game8_url": "https://game8.co/games/Genshin-Impact/archives/538082",
+      "signature": "Ineffa",
+      "skill_summary": "• Increases equipping character's ATK. • Gain buff when the equipping character produces a shield. • Buff increases Lunar-Charged DMG of the whole party.",
       "signature_checked": true
     },
     "freedom-sworn": {
@@ -488,12 +200,52 @@
       "skill_summary": "• Increases the equipping character's overall DMG. • When the equipping character triggers an Elemental Reaction, they can increase the overall ATK , Normal , Charged , and Plunging Attack DMG of nearby party members.",
       "signature_checked": true
     },
+    "gest of the mighty wolf": {
+      "type": "Claymore",
+      "rarity": 5,
+      "game8_url": "https://game8.co/games/Genshin-Impact/archives/580687",
+      "signature": "Eula",
+      "skill_summary": "• Increases ATK SPD. • Increases DMG when either a Normal Attack, Elemental Skill, or Charged Attack hits an opponent. • Increases CRIT DMG when the character is a Hexerei .",
+      "signature_checked": true
+    },
+    "golden frostbound oath": {
+      "type": "Bow",
+      "rarity": 5,
+      "game8_url": "https://game8.co/games/Genshin-Impact/archives/590317",
+      "signature": "Linnea",
+      "skill_summary": "• Increases the equipping character's DEF • Increases the entire team's Geo and Lunar-Crystallize DMG",
+      "signature_checked": true
+    },
     "haran geppaku futsu": {
       "type": "Sword",
       "rarity": 5,
       "game8_url": "https://game8.co/games/Genshin-Impact/archives/371800",
       "signature": "",
       "skill_summary": "• Increases the equipping character's Elemental DMG Bonus. • Increases the equipping character's Normal Attack DMG when nearby party members use their Elemental Skill.",
+      "signature_checked": true
+    },
+    "hunter's path": {
+      "type": "Bow",
+      "rarity": 5,
+      "game8_url": "https://game8.co/games/Genshin-Impact/archives/385300",
+      "signature": "Tighnari",
+      "skill_summary": "• Increases the equipping character's Elemental DMG Bonus. • Increases the equipping character's Charged Attack DMG based on their Elemental Mastery after hitting an opponent.",
+      "signature_checked": true
+    },
+    "jadefall's splendor": {
+      "type": "Catalyst",
+      "rarity": 5,
+      "game8_url": "https://game8.co/games/Genshin-Impact/archives/409302",
+      "signature": "Baizhu",
+      "skill_summary": "• Provide Energy and Elemental DMG Bonus after the equipping character uses an Elemental Burst or Creates a Shield.",
+      "signature_checked": true
+    },
+    "kagura's verity": {
+      "type": "Catalyst",
+      "rarity": 5,
+      "game8_url": "https://game8.co/games/Genshin-Impact/archives/356453",
+      "signature": "",
+      "skill_summary": "• Increases the equipping character's Elemental Skill DMG after using Elemental Skill.",
       "signature_checked": true
     },
     "key of khaj-nisut": {
@@ -520,12 +272,52 @@
       "skill_summary": "• Increases DEF . • Increases Lunar-Crystallize DMG after using Elemental Skill for 5s",
       "signature_checked": true
     },
+    "lost prayer to the sacred winds": {
+      "type": "Catalyst",
+      "rarity": 5,
+      "game8_url": "https://game8.co/games/Genshin-Impact/archives/304619",
+      "signature": "",
+      "skill_summary": "• Increases Movement Spd. • Provide Elemental DMG bonus in combat.",
+      "signature_checked": true
+    },
+    "lumidouce elegy": {
+      "type": "Polearm",
+      "rarity": 5,
+      "game8_url": "https://game8.co/games/Genshin-Impact/archives/460346",
+      "signature": "Emilie",
+      "skill_summary": "• Increases ATK. • Increases the equipping character's DMG after triggering the Burning reaction or dealing Dendro DMG to Burning enemies.",
+      "signature_checked": true
+    },
+    "memory of dust": {
+      "type": "Catalyst",
+      "rarity": 5,
+      "game8_url": "https://game8.co/games/Genshin-Impact/archives/306213",
+      "signature": "",
+      "skill_summary": "• Increases Shield Strength • Increases equipping character's ATK after hitting an opponent. Max 5 stacks.",
+      "signature_checked": true
+    },
     "mistsplitter reforged": {
       "type": "Sword",
       "rarity": 5,
       "game8_url": "https://game8.co/games/Genshin-Impact/archives/337150",
       "signature": "",
       "skill_summary": "• Increases Elemental DMG Bonus for the equipping character's element. • Elemental DMG increases even more after using either a Normal Attack with Elemental DMG , an Elemental Burst , or having less than 100% Energy .",
+      "signature_checked": true
+    },
+    "nightweaver's looking glass": {
+      "type": "Catalyst",
+      "rarity": 5,
+      "game8_url": "https://game8.co/games/Genshin-Impact/archives/546786",
+      "signature": "",
+      "skill_summary": "• Gain +60 Elemental Mastery after Elemental Skill hits enemies (4.5s), and when allies trigger Lunar-Bloom (10s). • When both are active, teamwide Bloom DMG +120%, Hyperbloom/Burgeon DMG +80%, and Lunar-Bloom DMG +40%.",
+      "signature_checked": true
+    },
+    "nocturne's curtain call": {
+      "type": "Catalyst",
+      "rarity": 5,
+      "game8_url": "https://game8.co/games/Genshin-Impact/archives/572615",
+      "signature": "",
+      "skill_summary": "",
       "signature_checked": true
     },
     "peak patrol song": {
@@ -536,12 +328,67 @@
       "skill_summary": "• Increases the equipping character's DEF and Elemental DMG Bonus after using a Normal or Plunging attack. Max 2 stacks. • Increases party-wide Elemental DMG bonus based of DEF after getting 2 stacks.",
       "signature_checked": true
     },
+    "polar star": {
+      "type": "Bow",
+      "rarity": 5,
+      "game8_url": "https://game8.co/games/Genshin-Impact/archives/345326",
+      "signature": "Tartaglia",
+      "skill_summary": "• Increases Elemental Skill and Burst DMG. • After the equipping character deals any form of ATK to opponents, they will receive 1 stack of Ashen Nightstar, which increases their ATK. Max 4 stacks.",
+      "signature_checked": true
+    },
     "primordial jade cutter": {
       "type": "Sword",
       "rarity": 5,
       "game8_url": "https://game8.co/games/Genshin-Impact/archives/317146",
       "signature": "",
       "skill_summary": "• Increases equipping character's HP and ATK.",
+      "signature_checked": true
+    },
+    "primordial jade winged-spear": {
+      "type": "Polearm",
+      "rarity": 5,
+      "game8_url": "https://game8.co/games/Genshin-Impact/archives/304637",
+      "signature": "",
+      "skill_summary": "• Increases equipping character's ATK after hitting an opponent. Max 7 stacks. • Increases DMG dealt after gaining 7 stacks.",
+      "signature_checked": true
+    },
+    "redhorn stonethresher": {
+      "type": "Claymore",
+      "rarity": 5,
+      "game8_url": "https://game8.co/games/Genshin-Impact/archives/349600",
+      "signature": "",
+      "skill_summary": "• Increases overall DEF. • Normal and Charged Attack DMG of the equipping character is increased based on DEF.",
+      "signature_checked": true
+    },
+    "reliquary of truth": {
+      "type": "Catalyst",
+      "rarity": 5,
+      "game8_url": "https://game8.co/games/Genshin-Impact/archives/557054",
+      "signature": "",
+      "skill_summary": "• Passive CRIT Rate increase. • Elemental Mastery increased upon using Elemental Skill. • Increases CRIT DMG by 24% when Lunar-Bloom is activated, up to 50% if both Elemental Skill and Lunar-Bloom are activated.",
+      "signature_checked": true
+    },
+    "silverdawn": {
+      "type": "Bow",
+      "signature": "Anastasya",
+      "skill_summary": "• Increases ATK and Stellar Glimmer CRIT DMG after using Elemental Skill/Burst. • Gains Elemental Energy and extends buff duration after triggering Stellar Glimmer.",
+      "rarity": 5,
+      "game8_url": "https://game8.co/games/Genshin-Impact/archives/646024"
+    },
+    "silvershower heartstrings": {
+      "type": "Bow",
+      "rarity": 5,
+      "game8_url": "https://game8.co/games/Genshin-Impact/archives/456137",
+      "signature": "Sigewinne",
+      "skill_summary": "• Increases equipping character's HP. Max 3 Stacks. • Gain 1 stack by using an elemental skill , healing , or increasing the Bond of Life value . • Increases equipping character's Elemental Burst CRIT Rate when 3 stacks are active.",
+      "signature_checked": true
+    },
+    "skyward atlas": {
+      "type": "Catalyst",
+      "rarity": 5,
+      "game8_url": "https://game8.co/games/Genshin-Impact/archives/304620",
+      "signature": "",
+      "skill_summary": "• Provide Elemental DMG Bonus. • Normal attacks have a chance to deal extra ATK DMG.",
       "signature_checked": true
     },
     "skyward blade": {
@@ -552,6 +399,38 @@
       "skill_summary": "• Increases the wielder's CRIT Rate. • After casting an Elemental Burst, the wielder gains increased Movement SPD, ATK SPD, Normal and Charged Attack DMG.",
       "signature_checked": true
     },
+    "skyward harp": {
+      "type": "Bow",
+      "rarity": 5,
+      "game8_url": "https://game8.co/games/Genshin-Impact/archives/304615",
+      "signature": "",
+      "skill_summary": "• Increases Crit DMG. • Chance to deal Physical DMG in a small AoE.",
+      "signature_checked": true
+    },
+    "skyward pride": {
+      "type": "Claymore",
+      "rarity": 5,
+      "game8_url": "https://game8.co/games/Genshin-Impact/archives/304632",
+      "signature": "",
+      "skill_summary": "• Increases overall DMG of any of the wielder's attacks. • Gives extra DMG after casting an Elemental Skill or Burst, or a Normal or Charged Attack.",
+      "signature_checked": true
+    },
+    "skyward spine": {
+      "type": "Polearm",
+      "rarity": 5,
+      "game8_url": "https://game8.co/games/Genshin-Impact/archives/304629",
+      "signature": "",
+      "skill_summary": "• Increases the wielder's CRIT Rate and Normal Attack SPD . • Normal and Charged Attacks have a chance of dealing extra ATK DMG .",
+      "signature_checked": true
+    },
+    "song of broken pines": {
+      "type": "Claymore",
+      "rarity": 5,
+      "game8_url": "https://game8.co/games/Genshin-Impact/archives/328777",
+      "signature": "",
+      "skill_summary": "• Increases overall ATK . • Increases the equipping character's Normal ATK SPD after hitting an opponent with a Normal or Charged Attack.",
+      "signature_checked": true
+    },
     "splendor of tranquil waters": {
       "type": "Sword",
       "rarity": 5,
@@ -560,12 +439,123 @@
       "skill_summary": "• Increases the equipping character's Elemental Skill DMG when their HP increases or decreases. • Increases the equipping character's HP when the HP of other Party members increases or decreases.",
       "signature_checked": true
     },
+    "staff of homa": {
+      "type": "Polearm",
+      "rarity": 5,
+      "game8_url": "https://game8.co/games/Genshin-Impact/archives/317257",
+      "signature": "",
+      "skill_summary": "• Increases Max HP. • Gives ATK bonus based on equipping character's Max HP. • The ATK bonus increases even more when the wielder's HP is less than 50%.",
+      "signature_checked": true
+    },
+    "staff of the scarlet sands": {
+      "type": "Polearm",
+      "rarity": 5,
+      "game8_url": "https://game8.co/games/Genshin-Impact/archives/342759",
+      "signature": "",
+      "skill_summary": "• Increases the equipping character's ATK based on their Elemental Mastery when an Elemental Skill hits an opponent.",
+      "signature_checked": true
+    },
+    "starcaller's watch": {
+      "type": "Catalyst",
+      "rarity": 5,
+      "game8_url": "https://game8.co/games/Genshin-Impact/archives/491934",
+      "signature": "Citlali",
+      "skill_summary": "• Increases Elemental Mastery • After the equipping character creates a shield, provide a DMG bonus to active party members.",
+      "signature_checked": true
+    },
+    "starsealed edict": {
+      "type": "Catalyst",
+      "signature": "Mitya",
+      "skill_summary": "• Passively increases CRIT DMG. • When using Elemental Skill: • Increases Elemental Mastery, which gets further increased with Elemental Reactions. • Increases Stellar-Conduct CRIT DMG when in the Radiance: Stellar-Conduct state.",
+      "signature_checked": true,
+      "rarity": 5,
+      "game8_url": "https://game8.co/games/Genshin-Impact/archives/633678"
+    },
     "summit shaper": {
       "type": "Sword",
       "rarity": 5,
       "game8_url": "https://game8.co/games/Genshin-Impact/archives/314765",
       "signature": "",
       "skill_summary": "• Increases Shield Strength. • Increases equipping character's ATK after hitting an opponent. Max 5 stacks.",
+      "signature_checked": true
+    },
+    "sunny morning sleep-in": {
+      "type": "Catalyst",
+      "rarity": 5,
+      "game8_url": "https://game8.co/games/Genshin-Impact/archives/409223",
+      "signature": "Mizuki",
+      "skill_summary": "• Increases Elemental Mastery after triggering the Swirl or Stellar-Swirl reaction, hitting an enemy with an Elemental Skill, or hitting an enemy with Elemental Burst. • Triggering each effects are independent and add up to a total of 248 Elemental Mastery at R1 (which adds up with the base to a total of 513 at Level 90), if all conditions are successfully met.",
+      "signature_checked": true
+    },
+    "surf's up": {
+      "type": "Catalyst",
+      "rarity": 5,
+      "game8_url": "https://game8.co/games/Genshin-Impact/archives/468286",
+      "signature": "Mualani",
+      "skill_summary": "• Increases Max HP . • Increases equipping character's Normal Attack DMG after using an Elemental Skill or triggering Vaporize reaction.",
+      "signature_checked": true
+    },
+    "symphonist of scents": {
+      "type": "Polearm",
+      "rarity": 5,
+      "game8_url": "https://game8.co/games/Genshin-Impact/archives/516101",
+      "signature": "Escoffier",
+      "skill_summary": "• Increases equipping character's ATK. • Gain additional ATK bonus when the equipping character is off-field. • Give the equipping character and the character(s) they have healed an additional ATK bonus after performing a healing.",
+      "signature_checked": true
+    },
+    "the daybreak chronicles": {
+      "type": "Bow",
+      "rarity": 5,
+      "game8_url": "https://game8.co/games/Genshin-Impact/archives/567341",
+      "signature": "",
+      "skill_summary": "• Increased off-field Normal Attack, Elemental Skill, and Elemental Burst DMG. • When an Elemental Burst hits an enemy, the element type that damaged the enemy receives increased DMG. • Party that has a Hexerei: Secret Rite buff active will get faster stacks of DMG Bonus until max.",
+      "signature_checked": true
+    },
+    "the first great magic": {
+      "type": "Bow",
+      "rarity": 5,
+      "game8_url": "https://game8.co/games/Genshin-Impact/archives/420283",
+      "signature": "Lyney",
+      "skill_summary": "• Increases Charged Attacks DMG. • Increases the equipping character's ATK for every party member with the same Elemental Type. • Increases the equipping character's Movement SPD for every party member with a different Elemental Type.",
+      "signature_checked": true
+    },
+    "the unforged": {
+      "type": "Claymore",
+      "rarity": 5,
+      "game8_url": "https://game8.co/games/Genshin-Impact/archives/306214",
+      "signature": "",
+      "skill_summary": "• Increases Shield Strength. • Increases equipping character's ATK after hitting an opponent. Max 5 stacks.",
+      "signature_checked": true
+    },
+    "thundering pulse": {
+      "type": "Bow",
+      "rarity": 5,
+      "game8_url": "https://game8.co/games/Genshin-Impact/archives/337151",
+      "signature": "",
+      "skill_summary": "• Increases overall ATK . • Increases the equipping character's Normal Attack DMG after doing either of these three conditions: • Using a Normal Attack with Elemental DMG. • After using an Elemental Skill. • When the character has less than 100% Energy.",
+      "signature_checked": true
+    },
+    "tome of the eternal flow": {
+      "type": "Catalyst",
+      "rarity": 5,
+      "game8_url": "https://game8.co/games/Genshin-Impact/archives/426289",
+      "signature": "",
+      "skill_summary": "• Increases HP. • Boost the equipping character's Charge Attack DMG as their HP increases or decreases.",
+      "signature_checked": true
+    },
+    "torrents of spring": {
+      "type": "Claymore",
+      "signature": "Danica",
+      "skill_summary": "• Increases ATK (for the user) and Stellar-Conduct Reaction DMG (for the active team member) after using Electro Attacks.",
+      "rarity": 5,
+      "game8_url": "https://game8.co/games/Genshin-Impact/archives/646027"
+    },
+    "tulaytullah's remembrance": {
+      "type": "Catalyst",
+      "rarity": 5,
+      "game8_url": "https://game8.co/games/Genshin-Impact/archives/397860",
+      "signature": "",
+      "skill_summary": "• Increases Normal Attack SPD. • Increase the Normal Attack DMG after the character uses an Elemental Skill. • The boost DMG will further increase after hitting an opponent with a Normal Attack.",
       "signature_checked": true
     },
     "uraku misugiri": {
@@ -576,6 +566,30 @@
       "skill_summary": "• Increases the equipping character's DEF , Normal Attack , and Elemental Skill DMG.",
       "signature_checked": true
     },
+    "verdict": {
+      "type": "Claymore",
+      "rarity": 5,
+      "game8_url": "https://game8.co/games/Genshin-Impact/archives/436072",
+      "signature": "",
+      "skill_summary": "• Increases the equipping character's ATK. • When one of the party members picks up a Crystallize shard, the equipping character gains an Elemental Skill DMG bonus.",
+      "signature_checked": true
+    },
+    "vivid notions": {
+      "type": "Catalyst",
+      "rarity": 5,
+      "game8_url": "https://game8.co/games/Genshin-Impact/archives/504846",
+      "signature": "Varesa",
+      "skill_summary": "• Plunging Attack CRIT DMG is buffed after using a Plunging Attack and Elemental Skills or Bursts",
+      "signature_checked": true
+    },
+    "vortex vanquisher": {
+      "type": "Polearm",
+      "rarity": 5,
+      "game8_url": "https://game8.co/games/Genshin-Impact/archives/306211",
+      "signature": "Zhongli",
+      "skill_summary": "• Increases Shield Strength. • Increases the equipping character's ATK after hitting an opponent. • ATK Bonus will further increase if the charater is protected by shield.",
+      "signature_checked": true
+    },
     "whitelake frostfeather": {
       "type": "Sword",
       "rarity": 5,
@@ -584,27 +598,13 @@
       "skill_summary": "• Increases ATK when hitting opponents with an Elemental Skill. Max 3 stacks. • If at 3 stacks, improves Stellar Glimmer CRIT DMG by 50%. • If at 3 stacks, restores energy to characters when they trigger Stellar Glimmer reactions.",
       "signature_checked": true
     },
-    "silverdawn": {
-      "type": "Bow",
-      "signature": "Anastasya",
-      "skill_summary": "• Increases ATK and Stellar Glimmer CRIT DMG after using Elemental Skill/Burst. • Gains Elemental Energy and extends buff duration after triggering Stellar Glimmer.",
-      "rarity": 5,
-      "game8_url": "https://game8.co/games/Genshin-Impact/archives/646024"
-    },
-    "torrents of spring": {
+    "wolf's gravestone": {
       "type": "Claymore",
-      "signature": "Danica",
-      "skill_summary": "• Increases ATK (for the user) and Stellar-Conduct Reaction DMG (for the active team member) after using Electro Attacks.",
       "rarity": 5,
-      "game8_url": "https://game8.co/games/Genshin-Impact/archives/646027"
-    },
-    "starsealed edict": {
-      "type": "Catalyst",
-      "signature": "Mitya",
-      "skill_summary": "• Passively increases CRIT DMG. • When using Elemental Skill: • Increases Elemental Mastery, which gets further increased with Elemental Reactions. • Increases Stellar-Conduct CRIT DMG when in the Radiance: Stellar-Conduct state.",
-      "signature_checked": true,
-      "rarity": 5,
-      "game8_url": "https://game8.co/games/Genshin-Impact/archives/633678"
+      "game8_url": "https://game8.co/games/Genshin-Impact/archives/304631",
+      "signature": "",
+      "skill_summary": "• Increases overall ATK. • When the wielder hits an enemy whose HP is less than 30%, all party members' ATK increases.",
+      "signature_checked": true
     }
   }
 }
