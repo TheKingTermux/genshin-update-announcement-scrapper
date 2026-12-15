@@ -25,10 +25,8 @@ WEAPON_CATALOG_URL = "https://game8.co/games/Genshin-Impact/archives/304647"
 CONFIG_PATH = Path(__file__).resolve().parent / "config.json"
 WEAPON_FIELDS = {"type", "signature", "skill_summary", "signature_checked"}
 
-
 def clean(value: str) -> str:
     return re.sub(r"\s+", " ", value).strip()
-
 
 def fetch_article(url: str) -> tuple[str, str, BeautifulSoup]:
     parsed = urlparse(url)
@@ -55,7 +53,6 @@ def fetch_article(url: str) -> tuple[str, str, BeautifulSoup]:
         raise ValueError("Halaman ini tidak terdeteksi sebagai artikel release date Genshin Impact. Masukkan link artikel release date yang benar.")
     return title, article_text, article
 
-
 def get_version(title: str, article_text: str) -> tuple[str, str]:
     match = re.search(r"Version\s+(\d+(?:\.\d+)?)", title, re.I) or re.search(r"Version\s+(\d+(?:\.\d+)?)", article_text, re.I)
     version = match.group(1) if match else "Unknown"
@@ -63,15 +60,12 @@ def get_version(title: str, article_text: str) -> tuple[str, str]:
     codename = codename_match.group(1) if codename_match else ""
     return version, codename
 
-
 def heading_text(tag: Tag) -> str:
     return clean(tag.get_text(" ", strip=True))
-
 
 def find_h2(article: Tag, pattern: str) -> Tag | None:
     regex = re.compile(pattern, re.I)
     return next((h for h in article.find_all("h2") if regex.search(heading_text(h))), None)
-
 
 def section_nodes(article: Tag, h2: Tag | None) -> list[Tag]:
     if h2 is None:
@@ -83,7 +77,6 @@ def section_nodes(article: Tag, h2: Tag | None) -> list[Tag]:
         nodes.append(node)
     return nodes
 
-
 def subsection_nodes(h3: Tag, stop_names: tuple[str, ...] = ("h2", "h3")) -> list[Tag]:
     nodes: list[Tag] = []
     for node in h3.find_next_siblings():
@@ -92,10 +85,8 @@ def subsection_nodes(h3: Tag, stop_names: tuple[str, ...] = ("h2", "h3")) -> lis
         nodes.append(node)
     return nodes
 
-
 def node_text(nodes: list[Tag]) -> str:
     return clean(" ".join(clean(n.get_text(" ", strip=True)) for n in nodes if n.name not in {"figure", "img"}))
-
 
 def table_rows(nodes: list[Tag]) -> list[list[str]]:
     rows: list[list[str]] = []
@@ -108,14 +99,11 @@ def table_rows(nodes: list[Tag]) -> list[list[str]]:
                     rows.append(cells)
     return rows
 
-
 def weapon_key(name: str) -> str:
     return clean(name).replace("’", "'").casefold()
 
-
 def normalize_summary(value: str) -> str:
     return clean(value.replace("・", "• ").replace("ㅤ└", "• "))
-
 
 def fetch_weapon_catalog() -> list[dict[str, str]]:
     response = requests.get(WEAPON_CATALOG_URL, headers={"User-Agent": "Mozilla/5.0 (compatible; GenshinUpdateFormatter/1.0)"}, timeout=30)
@@ -149,7 +137,6 @@ def fetch_weapon_catalog() -> list[dict[str, str]]:
         raise ValueError("Game8's 5-Star Weapons table had no readable entries.")
     return catalog
 
-
 def extract_signature(text: str) -> str:
     patterns = (
         r"\b([A-Z][A-Za-z'’.-]*(?:\s+[A-Z][A-Za-z'’.-]*){0,2})(?:'s|’s)\s+(?:own\s+)?signature weapon\b",
@@ -162,7 +149,6 @@ def extract_signature(text: str) -> str:
         if match:
             return clean(match.group(1)).strip(" ,.:;")
     return ""
-
 
 def fetch_weapon_details(item: dict[str, str]) -> dict[str, str]:
     response = requests.get(item["url"], headers={"User-Agent": "Mozilla/5.0 (compatible; GenshinUpdateFormatter/1.0)"}, timeout=25)
@@ -193,7 +179,6 @@ def fetch_weapon_details(item: dict[str, str]) -> dict[str, str]:
         "signature_checked": True,
     }
 
-
 def load_weapon_config() -> dict[str, dict[str, str]]:
     if not CONFIG_PATH.exists():
         return {}
@@ -205,6 +190,10 @@ def load_weapon_config() -> dict[str, dict[str, str]]:
         print(f"Peringatan: config.json tidak dapat dibaca ({exc}); config baru akan dibuat.", file=sys.stderr)
         return {}
 
+def save_weapon_config(weapons: dict[str, dict[str, str]]) -> dict[str, dict[str, str]]:
+    sorted_weapons = dict(sorted(weapons.items(), key=lambda item: item[0].casefold()))
+    CONFIG_PATH.write_text(json.dumps({"weapons": sorted_weapons}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return sorted_weapons
 
 def update_weapon_config() -> dict[str, dict[str, str]]:
     """Refresh the 5-star catalog and fetch details for newly seen/incomplete entries."""
@@ -236,12 +225,11 @@ def update_weapon_config() -> dict[str, dict[str, str]]:
             except Exception as exc:
                 errors.append(f"{item['name']}: {exc}")
 
-    CONFIG_PATH.write_text(json.dumps({"weapons": existing}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    existing = save_weapon_config(existing)
     print(f"Config senjata 5★ diperbarui: {len(catalog)} senjata ({CONFIG_PATH})")
     if errors:
         print(f"Peringatan: {len(errors)} halaman senjata gagal diambil; akan dicoba lagi saat scraper dijalankan berikutnya.", file=sys.stderr)
     return existing
-
 
 def release_date(article: Tag) -> str:
     h2 = find_h2(article, r"Release Date")
@@ -250,7 +238,6 @@ def release_date(article: Tag) -> str:
     if not dates:
         return "NONE"
     return f"Likely To Release on {dates[0]}"
-
 
 def banner_output(article: Tag, version: str) -> list[str]:
     h2 = find_h2(article, r"Banners|Wish Events and Characters")
@@ -302,7 +289,6 @@ def banner_output(article: Tag, version: str) -> list[str]:
         lines.append("")
     return lines[:-1] if lines else ["*NONE*"]
 
-
 def summary_character_names(article: Tag) -> list[str]:
     summary = find_h2(article, r"Summary")
     if not summary:
@@ -327,7 +313,6 @@ def summary_character_names(article: Tag) -> list[str]:
         return names
     return []
 
-
 def character_lines(article: Tag) -> list[str]:
     names = summary_character_names(article)
     if not names:
@@ -335,7 +320,6 @@ def character_lines(article: Tag) -> list[str]:
     # Use each new character's matching weapon/element details only when stated
     # in the article; do not infer gender, element, or weapon from outside sources.
     return [f"> {name}" for name in names]
-
 
 def chronicled_lines(article: Tag, weapon_config: dict[str, dict[str, str]] | None = None) -> list[str]:
     heading = next((h for h in article.find_all("h3") if "Chronicled Wish Banner" in heading_text(h)), None)
@@ -391,7 +375,6 @@ def chronicled_lines(article: Tag, weapon_config: dict[str, dict[str, str]] | No
         "//End of Chronicled Wish Banner//",
     ]
 
-
 def summary_archon_quests(article: Tag) -> list[str]:
     summary = find_h2(article, r"Summary")
     if summary is None:
@@ -407,7 +390,6 @@ def summary_archon_quests(article: Tag) -> list[str]:
                 if line not in output:
                     output.append(line)
     return output
-
 
 def sync_release_weapon_details(article: Tag, weapon_config: dict[str, dict[str, str]]) -> None:
     """Enrich new 5-star weapons from guide links embedded in the release article."""
@@ -441,8 +423,7 @@ def sync_release_weapon_details(article: Tag, weapon_config: dict[str, dict[str,
         current.update(detail)
         current.update({"rarity": 5, "game8_url": href})
         weapon_config[key] = current
-    CONFIG_PATH.write_text(json.dumps({"weapons": weapon_config}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-
+    save_weapon_config(weapon_config)
 
 def weapon_sections(article: Tag, version: str, weapon_config: dict[str, dict[str, str]] | None = None) -> tuple[list[str], list[str]]:
     h2 = find_h2(article, r"Weapons")
@@ -484,7 +465,6 @@ def weapon_sections(article: Tag, version: str, weapon_config: dict[str, dict[st
             main.append(f"  Skill Effect Summary: {metadata['skill_summary']}")
     return main or ["*NONE*"], free or ["*NONE*"]
 
-
 def quest_lines(article: Tag, kind: str) -> list[str]:
     if kind == "archon":
         from_summary = summary_archon_quests(article)
@@ -511,7 +491,6 @@ def quest_lines(article: Tag, kind: str) -> list[str]:
             output.append(f"> {heading}")
     return output or ["*NONE*"]
 
-
 def boss_lines(article: Tag) -> list[str]:
     h2 = find_h2(article, r"Boss Enem(?:y|ies)|Enemies")
     if not h2:
@@ -527,14 +506,12 @@ def boss_lines(article: Tag) -> list[str]:
         output.append(f"> {heading_text(h3)}{boss_type}")
     return output or ["*NONE*"]
 
-
 def outfit_lines(article: Tag) -> list[str]:
     h2 = find_h2(article, r"Miliastra Wonderland")
     if not h2:
         return ["*NONE*"]
     outputs = [f"> {heading_text(n)}" for n in section_nodes(article, h2) if n.name == "h3"]
     return outputs or ["*NONE*"]
-
 
 def map_lines(article: Tag) -> list[str]:
     h2 = next((h for h in article.find_all("h2")
@@ -550,7 +527,6 @@ def map_lines(article: Tag) -> list[str]:
                 output.append(f"> {cell}")
     return output or ["*NONE*"]
 
-
 def event_lines(article: Tag) -> list[str]:
     h2 = next((h for h in article.find_all("h2")
                if re.search(r"\bEvents\b", heading_text(h), re.I)
@@ -562,7 +538,6 @@ def event_lines(article: Tag) -> list[str]:
             output.extend([f"> {cells[0]}", cells[1]])
     return output or ["*NONE*"]
 
-
 def optimization_lines(article: Tag) -> list[str]:
     h2 = find_h2(article, r"Optimizations and Patch Notes")
     rows = table_rows(section_nodes(article, h2)) if h2 else []
@@ -571,7 +546,6 @@ def optimization_lines(article: Tag) -> list[str]:
         if len(cells) >= 2 and cells[0] and cells[0].casefold() not in {"feature", "optimization"}:
             output.extend([f"> {cells[0]}", cells[1]])
     return output or ["*NONE*"]
-
 
 def format_output(title: str, article_text: str, article: Tag, weapon_config: dict[str, dict[str, str]] | None = None) -> str:
     version, codename = get_version(title, article_text)
@@ -638,7 +612,6 @@ def format_output(title: str, article_text: str, article: Tag, weapon_config: di
     ]
     return "\n".join(sections).rstrip()
 
-
 def main() -> int:
     parser = argparse.ArgumentParser(description="Create the concise Genshin update TXT in the requested template.")
     parser.add_argument("url", nargs="?", help="Game8 Genshin version release-date article URL")
@@ -682,7 +655,6 @@ def main() -> int:
         except Exception as exc:
             print(f"Terjadi kesalahan saat memproses halaman: {exc}", file=sys.stderr)
             return 1
-
 
 if __name__ == "__main__":
     raise SystemExit(main())
