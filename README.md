@@ -12,7 +12,7 @@ The scraper can resolve an article from a version number, or accept a Game8 URL 
 - **Direct URL support:** Accepts a Game8 Genshin Impact version release-date article URL.
 - **Version database:** Stores version-to-article URL mappings in `config.json`.
 - **Automatic 5-star weapon catalog:** Fetches Game8's 5-star weapon catalog and updates the local weapon database.
-- **Weapon metadata:** Retrieves weapon type, signature character (when identified by the guide), and Skill Effect Summary from Game8 weapon guides.
+- **Weapon metadata:** Retrieves weapon type, signature character (when identified by the guide), Skill Effect Summary, Base ATK, and Bonus Effect from Game8 weapon guides.
 - **Persistent configuration:** Saves weapon metadata in `config.json`, reuses existing entries, and checks for new or incomplete entries on later runs.
 - **Update extraction:** Collects release dates, banners, characters, weapons, quests, bosses, map areas, Miliastra Wonderland content, events, and optimizations / patch notes.
 - **Banner compatibility:** Supports older Game8 banner layouts with phase headings and newer layouts that use a table.
@@ -106,7 +106,7 @@ The scraper uses **`config.json`**, located in the same directory as the Python 
 It contains two main sections:
 
 - **`versions`** — maps a Genshin Impact version number to its Game8 release-date article URL. The current version mappings are maintained in this file.
-- **`weapons`** — stores 5-star weapon metadata collected from Game8, including weapon type, rarity, signature character (when identified), Skill Effect Summary, and the corresponding Game8 guide URL.
+- **`weapons`** — stores 5-star weapon metadata collected from Game8, including weapon type, rarity, signature character (when identified), Skill Effect Summary, Base ATK, Bonus Effect, and the corresponding Game8 guide URL.
 
 Example structure:
 
@@ -121,6 +121,8 @@ Example structure:
       "rarity": 5,
       "signature": "Character Name",
       "skill_summary": "Weapon skill summary.",
+      "base_atk": "44",
+      "bonus_effect": "CRIT DMG + 19.2%",
       "signature_checked": true,
       "game8_url": "https://game8.co/games/Genshin-Impact/archives/..."
     }
@@ -136,11 +138,11 @@ Whenever the scraper runs, it attempts to:
 
 1. Fetch Game8's 5-star weapon catalog.
 2. Update the local catalog entries with their current names, types, rarity, and guide URLs.
-3. Fetch guide details for new or incomplete weapon entries. These requests are processed concurrently.
+3. Fetch guide details for new or incomplete weapon entries, including signature character, Skill Effect Summary, Base ATK, and Bonus Effect. These requests are processed concurrently.
 4. Save the updated weapon data to `config.json`.
 5. Enrich 5-star weapons found in the selected version article using their Game8 guide details.
 
-Existing version mappings are preserved when the weapon database is saved. If the catalog cannot be fetched, the scraper displays a warning and falls back to the locally saved weapon data. If an individual weapon guide cannot be fetched, that entry can be retried on a later run.
+Existing version mappings are preserved when the weapon database is saved. If the catalog cannot be fetched, the scraper displays a warning and falls back to the locally saved weapon data. If an individual weapon guide cannot be fetched, that entry can be retried on a later run. Missing fields such as Base ATK or Bonus Effect are treated as incomplete metadata and can be fetched again.
 
 If `config.json` is missing or does not contain a version mapping, version-based lookup cannot resolve that version. You can still run the scraper by supplying the direct Game8 article URL.
 
@@ -178,7 +180,7 @@ The output uses the article's wording where possible. Character entries currentl
 - **Chronicled Wish:** Reads character and weapon names from the Chronicled Wish table. Weapon type and signature character details are taken from the local weapon database when available.
 - **Characters:** Only names marked as new in the article's Summary table are included.
 - **Weapons:** Only 5-star weapons are included in the main new-weapons section. A 4-star weapon is listed as a free/event-reward weapon when the article indicates that it is obtainable through an event.
-- **Weapon metadata:** Signature character detection depends on wording in the Game8 weapon guide. If the guide does not provide a recognizable statement, the signature field may remain empty. Skill Effect Summary is included only when the corresponding table is found.
+- **Weapon metadata:** Signature character detection depends on wording in the Game8 weapon guide. If the guide does not provide a recognizable statement, the signature field may remain empty. Skill Effect Summary is extracted from the matching guide section, while Base ATK and Bonus Effect are read from the weapon information table when available. These fields are stored in `config.json`; the generated new-weapon text currently displays the Skill Effect Summary, not the Base ATK or Bonus Effect fields.
 - **Quests:** Archon Quest information may be read from the article Summary table or Quests section. Story Quests are taken from matching headings. World Quest extraction currently supports the Witch's Homework heading.
 - **Bosses, map, events, and optimizations:** Extraction depends on the section headings and table structures currently used by Game8.
 - **Fixed template placeholders:** New forgeable weapons, new features, new skins, and Developer Discussion currently output `NONE`; these sections are present in the output template but are not dynamically scraped yet.
