@@ -23,7 +23,7 @@ from bs4 import BeautifulSoup, Tag
 DATE_RE = re.compile(r"\b(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2},\s+\d{4}\b", re.I)
 WEAPON_CATALOG_URL = "https://game8.co/games/Genshin-Impact/archives/304647"
 CONFIG_PATH = Path(__file__).resolve().parent / "config.json"
-WEAPON_FIELDS = {"type", "signature", "skill_summary", "signature_checked"}
+WEAPON_FIELDS = {"type", "signature", "skill_summary", "signature_checked", "base_atk", "bonus_effect"}
 
 def clean(value: str) -> str:
     return re.sub(r"\s+", " ", value).strip()
@@ -76,6 +76,7 @@ def section_nodes(article: Tag, h2: Tag | None) -> list[Tag]:
             break
         nodes.append(node)
     return nodes
+
 
 def subsection_nodes(h3: Tag, stop_names: tuple[str, ...] = ("h2", "h3")) -> list[Tag]:
     nodes: list[Tag] = []
@@ -158,6 +159,16 @@ def fetch_weapon_details(item: dict[str, str]) -> dict[str, str]:
     if not article:
         raise ValueError(f"Game8 weapon guide not found for {item['name']}.")
     text = clean(article.get_text(" ", strip=True))
+    weapon_info: dict[str, str] = {}
+    for row in article.find_all("tr"):
+        cells = row.find_all(["th", "td"], recursive=False)
+        if len(cells) != 2:
+            continue
+        label = clean(cells[0].get_text(" ", strip=True)).casefold()
+        if label in {"base atk", "bonus effect"}:
+            value = clean(cells[1].get_text(" ", strip=True))
+            if value:
+                weapon_info[label] = value
     summary = ""
     for heading in article.find_all(["h2", "h3", "h4"]):
         if not re.search(r"Skill Summary", heading.get_text(" ", strip=True), re.I):
@@ -177,6 +188,8 @@ def fetch_weapon_details(item: dict[str, str]) -> dict[str, str]:
         "signature": extract_signature(text),
         "skill_summary": summary,
         "signature_checked": True,
+        "base_atk": weapon_info.get("base atk", ""),
+        "bonus_effect": weapon_info.get("bonus effect", ""),
     }
 
 def load_config_data() -> dict:
@@ -203,6 +216,7 @@ def save_weapon_config(weapons: dict[str, dict[str, str]]) -> dict[str, dict[str
     ordered_data = {}
     if "versions" in data:
         ordered_data["versions"] = data.pop("versions")
+    data.pop("weapons", None)
     ordered_data["weapons"] = sorted_weapons
     ordered_data.update(data)
     CONFIG_PATH.write_text(json.dumps(ordered_data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -225,6 +239,12 @@ def update_weapon_config() -> dict[str, dict[str, str]]:
         existing[key] = current
         if not WEAPON_FIELDS.issubset(current):
             pending.append(item)
+
+    pending_keys = {weapon_key(item["name"]) for item in pending}
+    for key, current in existing.items():
+        url = current.get("game8_url", "")
+        if url and not WEAPON_FIELDS.issubset(current) and key not in pending_keys:
+            pending.append({"name": key, "type": current.get("type", ""), "url": url})
 
     errors: list[str] = []
     with ThreadPoolExecutor(max_workers=6) as pool:
