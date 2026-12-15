@@ -10,8 +10,10 @@ are shown as NONE; site navigation and unrelated Game8 guides are not included.
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import sys
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -19,6 +21,9 @@ import requests
 from bs4 import BeautifulSoup, Tag
 
 DATE_RE = re.compile(r"\b(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2},\s+\d{4}\b", re.I)
+WEAPON_CATALOG_URL = "https://game8.co/games/Genshin-Impact/archives/304647"
+CONFIG_PATH = Path(__file__).resolve().parent / "config.json"
+WEAPON_FIELDS = {"type", "signature", "skill_summary", "signature_checked"}
 
 
 def clean(value: str) -> str:
@@ -102,6 +107,140 @@ def table_rows(nodes: list[Tag]) -> list[list[str]]:
                 if cells and any(cells):
                     rows.append(cells)
     return rows
+
+
+def weapon_key(name: str) -> str:
+    return clean(name).replace("’", "'").casefold()
+
+
+def normalize_summary(value: str) -> str:
+    return clean(value.replace("・", "• ").replace("ㅤ└", "• "))
+
+
+def fetch_weapon_catalog() -> list[dict[str, str]]:
+    response = requests.get(WEAPON_CATALOG_URL, headers={"User-Agent": "Mozilla/5.0 (compatible; GenshinUpdateFormatter/1.0)"}, timeout=30)
+    response.raise_for_status()
+    soup = BeautifulSoup(response.text, "html.parser")
+    article = soup.select_one(".archive-style-wrapper")
+    if not article:
+        raise ValueError("Game8 5-Star Weapons catalog table was not found.")
+    catalog: list[dict[str, str]] = []
+    for table in article.find_all("table"):
+        header = clean(table.get_text(" ", strip=True)).casefold()
+        if "weapon type" not in header or "rarity" not in header:
+            continue
+        for row in table.find_all("tr"):
+            cells = row.find_all(["th", "td"], recursive=False)
+            if len(cells) < 4:
+                continue
+            link = cells[1].find("a", href=True)
+            if not link or clean(cells[2].get_text(" ", strip=True)) != "5":
+                continue
+            name = clean(link.get_text(" ", strip=True))
+            weapon_type = clean(cells[3].get_text(" ", strip=True))
+            href = link.get("href", "")
+            if href.startswith("/"):
+                href = "https://game8.co" + href
+            if name and weapon_type in {"Sword", "Claymore", "Polearm", "Bow", "Catalyst"}:
+                catalog.append({"name": name, "type": weapon_type, "url": href})
+        if catalog:
+            break
+    if not catalog:
+        raise ValueError("Game8's 5-Star Weapons table had no readable entries.")
+    return catalog
+
+
+def extract_signature(text: str) -> str:
+    patterns = (
+        r"\b([A-Z][A-Za-z'’.-]*(?:\s+[A-Z][A-Za-z'’.-]*){0,2})(?:'s|’s)\s+(?:own\s+)?signature weapon\b",
+        r"(?:Aside from|Apart from|Other than)\s+([A-Z][A-Za-z'’.-]*(?:\s+[A-Z][A-Za-z'’.-]*){0,2})\s+(?:who\s+)?(?:uses?|can use).*?signature weapon\b",
+        r"\bUse Case\s+([A-Z][A-Za-z'’.-]+(?:\s+[A-Z][A-Za-z'’.-]+)?)\s+Signature\b",
+        r"\b(?:main character for consideration here is|main character is)\s+([A-Z][A-Za-z'’.-]+(?:\s+[A-Z][A-Za-z'’.-]+)?)\b[^.!?]{0,100}\b(?:her|his|their) signature weapon\b",
+    )
+    for pattern in patterns:
+        match = re.search(pattern, text)
+        if match:
+            return clean(match.group(1)).strip(" ,.:;")
+    return ""
+
+
+def fetch_weapon_details(item: dict[str, str]) -> dict[str, str]:
+    response = requests.get(item["url"], headers={"User-Agent": "Mozilla/5.0 (compatible; GenshinUpdateFormatter/1.0)"}, timeout=25)
+    response.raise_for_status()
+    soup = BeautifulSoup(response.text, "html.parser")
+    article = soup.select_one(".archive-style-wrapper")
+    if not article:
+        raise ValueError(f"Game8 weapon guide not found for {item['name']}.")
+    text = clean(article.get_text(" ", strip=True))
+    summary = ""
+    for heading in article.find_all(["h2", "h3", "h4"]):
+        if not re.search(r"Skill Summary", heading.get_text(" ", strip=True), re.I):
+            continue
+        table = heading.find_next("table")
+        if table:
+            for row in table.find_all("tr"):
+                cells = row.find_all(["th", "td"], recursive=False)
+                if len(cells) >= 2 and re.search(r"Skill Effect Summary", cells[0].get_text(" ", strip=True), re.I):
+                    summary = normalize_summary(cells[1].get_text(" ", strip=True))
+                    break
+        if summary:
+            break
+    type_match = re.search(r"\bType\s+(Sword|Claymore|Polearm|Bow|Catalyst)\b", text, re.I)
+    return {
+        "type": type_match.group(1).title() if type_match else item["type"],
+        "signature": extract_signature(text),
+        "skill_summary": summary,
+        "signature_checked": True,
+    }
+
+
+def load_weapon_config() -> dict[str, dict[str, str]]:
+    if not CONFIG_PATH.exists():
+        return {}
+    try:
+        data = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
+        weapons = data.get("weapons", {}) if isinstance(data, dict) else {}
+        return weapons if isinstance(weapons, dict) else {}
+    except (OSError, json.JSONDecodeError) as exc:
+        print(f"Peringatan: config.json tidak dapat dibaca ({exc}); config baru akan dibuat.", file=sys.stderr)
+        return {}
+
+
+def update_weapon_config() -> dict[str, dict[str, str]]:
+    """Refresh the 5-star catalog and fetch details for newly seen/incomplete entries."""
+    existing = load_weapon_config()
+    for entry in existing.values():
+        if entry.get("skill_summary"):
+            entry["skill_summary"] = normalize_summary(entry["skill_summary"])
+    catalog = fetch_weapon_catalog()
+    pending: list[dict[str, str]] = []
+    for item in catalog:
+        key = weapon_key(item["name"])
+        current = existing.get(key, {})
+        current["type"] = item["type"]
+        current["rarity"] = 5
+        current["game8_url"] = item["url"]
+        existing[key] = current
+        if not WEAPON_FIELDS.issubset(current):
+            pending.append(item)
+
+    errors: list[str] = []
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        futures = {pool.submit(fetch_weapon_details, item): item for item in pending}
+        for future in as_completed(futures):
+            item = futures[future]
+            key = weapon_key(item["name"])
+            try:
+                detail = future.result()
+                existing[key].update(detail)
+            except Exception as exc:
+                errors.append(f"{item['name']}: {exc}")
+
+    CONFIG_PATH.write_text(json.dumps({"weapons": existing}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"Config senjata 5★ diperbarui: {len(catalog)} senjata ({CONFIG_PATH})")
+    if errors:
+        print(f"Peringatan: {len(errors)} halaman senjata gagal diambil; akan dicoba lagi saat scraper dijalankan berikutnya.", file=sys.stderr)
+    return existing
 
 
 def release_date(article: Tag) -> str:
@@ -198,7 +337,7 @@ def character_lines(article: Tag) -> list[str]:
     return [f"> {name}" for name in names]
 
 
-def chronicled_lines(article: Tag) -> list[str]:
+def chronicled_lines(article: Tag, weapon_config: dict[str, dict[str, str]] | None = None) -> list[str]:
     heading = next((h for h in article.find_all("h3") if "Chronicled Wish Banner" in heading_text(h)), None)
     if heading is None:
         return ["//Start of Chronicled Wish Banner//", "*NONE*", "", "*5-star Weapons*", "*NONE*", "//End of Chronicled Wish Banner//"]
@@ -234,16 +373,12 @@ def chronicled_lines(article: Tag) -> list[str]:
     def packed(items: list[str]) -> list[str]:
         return [f"> {item}" for item in items] if items else ["*NONE*"]
 
-    chronicled_weapon_metadata = {
-        "surf's up": ("Catalyst", "Mualani"),
-        "fang of the mountain king": ("Claymore", "Kinich"),
-        "peak patrol song": ("Sword", "Xilonen"),
-        "astral vulture's crimson plumage": ("Bow", "Chasca"),
-        "vivid notions": ("Catalyst", "Varesa"),
-    }
+    weapon_config = weapon_config or {}
     chronicled_weapons: list[str] = []
     for weapon in weapons:
-        kind, owner_name = chronicled_weapon_metadata.get(weapon.casefold(), ("Weapon", ""))
+        metadata = weapon_config.get(weapon_key(weapon), {})
+        kind = metadata.get("type", "Weapon")
+        owner_name = metadata.get("signature", "")
         owner = f" {owner_name} Signature" if owner_name else ""
         chronicled_weapons.append(f"> {weapon} (5⭐ {kind}{owner})")
 
@@ -274,10 +409,46 @@ def summary_archon_quests(article: Tag) -> list[str]:
     return output
 
 
-def weapon_sections(article: Tag, version: str) -> tuple[list[str], list[str]]:
+def sync_release_weapon_details(article: Tag, weapon_config: dict[str, dict[str, str]]) -> None:
+    """Enrich new 5-star weapons from guide links embedded in the release article."""
+    h2 = find_h2(article, r"Weapons")
+    if h2 is None:
+        return
+    guide_links = {
+        weapon_key(anchor.get_text(" ", strip=True)): anchor.get("href", "")
+        for anchor in article.find_all("a", href=True)
+        if anchor.get_text(" ", strip=True)
+    }
+    for h3 in [node for node in section_nodes(article, h2) if node.name == "h3"]:
+        match = re.search(r"(\d+)-Star\s+(\w+)\s*:?\s*(.+)", heading_text(h3), re.I)
+        if not match or match.group(1) != "5":
+            continue
+        _, weapon_type, name = match.groups()
+        name = name.strip()
+        key = weapon_key(name)
+        href = guide_links.get(key)
+        if href and href.startswith("/"):
+            href = "https://game8.co" + href
+        if not href:
+            continue
+        item = {"name": name, "type": weapon_type.title(), "url": href}
+        current = weapon_config.get(key, {})
+        try:
+            detail = fetch_weapon_details(item)
+        except Exception as exc:
+            print(f"Peringatan: gagal mengambil detail {name}: {exc}", file=sys.stderr)
+            continue
+        current.update(detail)
+        current.update({"rarity": 5, "game8_url": href})
+        weapon_config[key] = current
+    CONFIG_PATH.write_text(json.dumps({"weapons": weapon_config}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def weapon_sections(article: Tag, version: str, weapon_config: dict[str, dict[str, str]] | None = None) -> tuple[list[str], list[str]]:
     h2 = find_h2(article, r"Weapons")
     if not h2:
         return ["*NONE*"], ["*NONE*"]
+    weapon_config = weapon_config or {}
     main: list[str] = []
     free: list[str] = []
     for h3 in [n for n in section_nodes(article, h2) if n.name == "h3"]:
@@ -290,6 +461,11 @@ def weapon_sections(article: Tag, version: str) -> tuple[list[str], list[str]]:
         if stars == "4" and re.search(r"event|obtained", text, re.I):
             free.append(f"> {name.strip()} ({stars}⭐ {weapon_type} Event Reward)")
             continue
+        if stars != "5":
+            continue
+        name = name.strip()
+        metadata = weapon_config.get(weapon_key(name), {})
+        weapon_type = metadata.get("type", weapon_type)
         owner = ""
         owner_match = re.search(
             r"(?:likely to be\s+([A-Za-z]+)\s*['’]s\s+(?:new\s+)?Best-in-Slot|"
@@ -301,7 +477,11 @@ def weapon_sections(article: Tag, version: str) -> tuple[list[str], list[str]]:
         if owner_match:
             character = owner_match.group(1) or owner_match.group(2) or owner_match.group(3)
             owner = f" {character} Signature"
-        main.append(f"> {name.strip()} ({stars}⭐ {weapon_type}{owner})")
+        if metadata.get("signature"):
+            owner = f" {metadata['signature']} Signature"
+        main.append(f"> {name} ({stars}⭐ {weapon_type}{owner})")
+        if metadata.get("skill_summary"):
+            main.append(f"  Skill Effect Summary: {metadata['skill_summary']}")
     return main or ["*NONE*"], free or ["*NONE*"]
 
 
@@ -393,11 +573,11 @@ def optimization_lines(article: Tag) -> list[str]:
     return output or ["*NONE*"]
 
 
-def format_output(title: str, article_text: str, article: Tag) -> str:
+def format_output(title: str, article_text: str, article: Tag, weapon_config: dict[str, dict[str, str]] | None = None) -> str:
     version, codename = get_version(title, article_text)
     phase_lines = banner_output(article, version)
-    new_weapons, free_weapons = weapon_sections(article, version)
-    chronicled = chronicled_lines(article)
+    new_weapons, free_weapons = weapon_sections(article, version, weapon_config)
+    chronicled = chronicled_lines(article, weapon_config)
 
     sections = [
         f"*All Genshin Impact Updates V {version}{(' CodeName ' + codename) if codename else ''}*",
@@ -473,7 +653,13 @@ def main() -> int:
             url = input("Masukkan link Game8 artikel release date Genshin Impact: ").strip()
         try:
             title, article_text, article = fetch_article(url)
-            result = format_output(title, article_text, article)
+            try:
+                weapon_config = update_weapon_config()
+            except Exception as exc:
+                print(f"Peringatan: katalog senjata Game8 tidak dapat diperbarui ({exc}). Memakai config.json yang ada.", file=sys.stderr)
+                weapon_config = load_weapon_config()
+            sync_release_weapon_details(article, weapon_config)
+            result = format_output(title, article_text, article, weapon_config)
             version, _ = get_version(title, article_text)
             output_path = Path(args.output) if args.output else (
                 Path(args.output_dir) / f"{version}.txt" if args.output_dir
