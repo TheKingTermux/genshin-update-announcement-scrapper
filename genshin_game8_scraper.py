@@ -179,20 +179,33 @@ def fetch_weapon_details(item: dict[str, str]) -> dict[str, str]:
         "signature_checked": True,
     }
 
-def load_weapon_config() -> dict[str, dict[str, str]]:
+def load_config_data() -> dict:
     if not CONFIG_PATH.exists():
         return {}
     try:
         data = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
-        weapons = data.get("weapons", {}) if isinstance(data, dict) else {}
-        return weapons if isinstance(weapons, dict) else {}
+        return data if isinstance(data, dict) else {}
     except (OSError, json.JSONDecodeError) as exc:
         print(f"Peringatan: config.json tidak dapat dibaca ({exc}); config baru akan dibuat.", file=sys.stderr)
         return {}
 
+def load_weapon_config() -> dict[str, dict[str, str]]:
+    weapons = load_config_data().get("weapons", {})
+    return weapons if isinstance(weapons, dict) else {}
+
+def load_version_config() -> dict[str, str]:
+    versions = load_config_data().get("versions", {})
+    return versions if isinstance(versions, dict) else {}
+
 def save_weapon_config(weapons: dict[str, dict[str, str]]) -> dict[str, dict[str, str]]:
     sorted_weapons = dict(sorted(weapons.items(), key=lambda item: item[0].casefold()))
-    CONFIG_PATH.write_text(json.dumps({"weapons": sorted_weapons}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    data = load_config_data()
+    ordered_data = {}
+    if "versions" in data:
+        ordered_data["versions"] = data.pop("versions")
+    ordered_data["weapons"] = sorted_weapons
+    ordered_data.update(data)
+    CONFIG_PATH.write_text(json.dumps(ordered_data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return sorted_weapons
 
 def update_weapon_config() -> dict[str, dict[str, str]]:
@@ -238,6 +251,18 @@ def release_date(article: Tag) -> str:
     if not dates:
         return "NONE"
     return f"Likely To Release on {dates[0]}"
+
+def resolve_version_url(version_input: str) -> str:
+    match = re.fullmatch(r"(?:v(?:ersion)?\s*)?(\d+\.\d+)", clean(version_input), re.I)
+    if not match:
+        raise ValueError("Masukkan nomor versi seperti 7.0, 7.1, 7.2, atau URL artikel release date Game8.")
+    version = match.group(1)
+    versions = load_version_config()
+    url = versions.get(version)
+    if url and url.startswith("https://game8.co/games/Genshin-Impact/archives/"):
+        return url
+    available = ", ".join(sorted(versions, key=lambda v: tuple(int(part) for part in v.split(".")), reverse=True))
+    raise ValueError(f"Versi {version} tidak tersedia di config.json. Versi yang terdaftar: {available or 'NONE'}.")
 
 def banner_output(article: Tag, version: str) -> list[str]:
     h2 = find_h2(article, r"Banners|Wish Events and Characters")
@@ -613,8 +638,8 @@ def format_output(title: str, article_text: str, article: Tag, weapon_config: di
     return "\n".join(sections).rstrip()
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Create the concise Genshin update TXT in the requested template.")
-    parser.add_argument("url", nargs="?", help="Game8 Genshin version release-date article URL")
+    parser = argparse.ArgumentParser(description="Create the concise Genshin update TXT from a version number or Game8 URL.")
+    parser.add_argument("url", nargs="?", help="Genshin version (for example 7.0) or Game8 release-date article URL")
     parser.add_argument("-o", "--output", help="Optional explicit TXT path")
     parser.add_argument("--output-dir", help="Optional output folder; by default, save beside this Python script")
     args = parser.parse_args()
@@ -623,8 +648,10 @@ def main() -> int:
 
     while True:
         if not url:
-            url = input("Masukkan link Game8 artikel release date Genshin Impact: ").strip()
+            url = input("Masukkan versi Genshin Impact (contoh: 7.0, 7.1, 7.2): ").strip()
         try:
+            if not url.lower().startswith(("http://", "https://")):
+                url = resolve_version_url(url)
             title, article_text, article = fetch_article(url)
             try:
                 weapon_config = update_weapon_config()
